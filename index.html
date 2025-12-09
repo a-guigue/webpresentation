@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Benefits</title>
+<link rel="icon" href="artificial-intelligence.png">
+
+<style>
+/* ---------------- GLOBAL DARK + NEON THEME ---------------- */
+body {
+    margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    color: #fff;
+    background: radial-gradient(circle at top, #1a1a1a, #0a0a0a 60%);
+    overflow-x: hidden;
+}
+
+/* Neon colors */
+:root {
+    --neon-blue: #4facfe;
+    --neon-cyan: #00f2fe;
+    --neon-purple: #b084f7;
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+    text-align: center;
+    padding: 80px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+    position: relative;
+}
+
+/* ---------------- GLITCH + NEON + SCANLINE TITLE ---------------- */
+h1 {
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: 3px;
+    color: var(--neon-cyan);
+    position: relative;
+    text-transform: uppercase;
+    animation: flicker 2s infinite alternate;
+}
+
+/* Duplicate layers for glitch effect */
+h1::before,
+h1::after {
+    content: "AI Benefits";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    color: var(--neon-blue);
+    clip: rect(0, 0, 0, 0);
+}
+
+h1::before {
+    animation: glitchTop 2s infinite linear alternate-reverse;
+}
+h1::after {
+    animation: glitchBottom 3s infinite linear alternate-reverse;
+    color: var(--neon-purple);
+}
+
+/* Flicker effect */
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        text-shadow: 
+            0 0 5px var(--neon-cyan),
+            0 0 10px var(--neon-cyan),
+            0 0 20px var(--neon-blue),
+            0 0 40px var(--neon-blue);
+    }
+    20%, 24%, 55% {
+        opacity: 0.6;
+        text-shadow: none;
+    }
+}
+
+/* Glitch slices */
+@keyframes glitchTop {
+    0% { clip: rect(0, 9999px, 0, 0); transform: translate(-2px, -2px); }
+    10% { clip: rect(5px, 9999px, 15px, 0); transform: translate(2px, 2px); }
+    20% { clip: rect(10px, 9999px, 20px, 0); transform: translate(-2px, 1px); }
+    30% { clip: rect(15px, 9999px, 25px, 0); transform: translate(0, -1px); }
+    40%, 100% { clip: rect(0, 9999px, 0, 0); transform: translate(0, 0); }
+}
+
+@keyframes glitchBottom {
+    0% { clip: rect(0, 9999px, 0, 0); transform: translate(2px, 2px); }
+    10% { clip: rect(20px, 9999px, 30px, 0); transform: translate(-1px, -2px); }
+    20% { clip: rect(15px, 9999px, 25px, 0); transform: translate(1px, 1px); }
+    30% { clip: rect(5px, 9999px, 15px, 0); transform: translate(-2px, 0); }
+    40%, 100% { clip: rect(0, 9999px, 0, 0); transform: translate(0, 0); }
+}
+
+/* ---------------- SCANLINE ANIMATION ---------------- */
+h1::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.05),
+        rgba(255,255,255,0.05) 1px,
+        transparent 2px,
+        transparent 3px
+    );
+    pointer-events: none;
+    animation: scanline 0.5s linear infinite;
+}
+
+@keyframes scanline {
+    0% { background-position: 0 -10px; }
+    100% { background-position: 0 10px; }
+}
+
+/* ---------------- CARDS ---------------- */
+.keywords {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 20px;
+}
+
+/* Flip + Neon + Hover enlarge */
+.card {
+    width: 240px;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 2px solid rgba(0, 255, 255, 0.2);
+
+    box-shadow: 
+        0 0 10px rgba(0, 255, 255, 0.15),
+        0 0 20px rgba(0, 255, 255, 0.1) inset;
+
+    backdrop-filter: blur(8px);
+
+    /* Flip animation initial state */
+    opacity: 0;
+    transform: rotateY(90deg);
+    transform-style: preserve-3d;
+
+    transition: 
+        transform 0.5s ease,
+        opacity 0.7s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* On scroll: flip into view */
+.card.show {
+    opacity: 1;
+    transform: rotateY(0deg);
+}
+
+/* Hover: neon + scale + glow (zoom effect) */
+.card:hover {
+    transform: scale(1.12) rotateY(0deg);
+    border-color: var(--neon-cyan);
+    box-shadow:
+        0 0 20px rgba(0, 255, 255, 0.5),
+        0 0 35px rgba(0, 255, 255, 0.3),
+        0 0 50px rgba(0, 255, 255, 0.1);
+    cursor: pointer;
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 15px var(--neon-cyan);
+    animation: float 3s infinite ease-in-out;
+}
+
+h3 {
+    margin: 10px 0;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+p {
+    opacity: 0.75;
+    font-size: 0.95rem;
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Benefits</h1>
+    <p><strong>Company Benefits – Key Concepts</strong></p>
+</header>
+
+<div class="keywords">
+
+    <div class="card">
+        <div class="icon">🌍</div>
+        <h3>International</h3>
+        <p>Networking · Partners · Distributors</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">💡</div>
+        <h3>Innovation</h3>
+        <p>AR · AI · Future Tech</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">📈</div>
+        <h3>Market Trends</h3>
+        <p>Strategy · Growth · Insights</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🤖</div>
+        <h3>AI Analysis</h3>
+        <p>Data · Insights · Precision</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Opportunities</h3>
+        <p>Cost Reduction · Expansion</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🏃‍♂️</div>
+        <h3>Efficiency</h3>
+        <p>Faster Tasks · Automation</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🙏</div>
+        <h3>Thanks</h3>
+        <p>Thank you for your attention</p>
+    </div>
+
+</div>
+
+<!-- Scroll Flip Script -->
+<script>
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => {
+                entry.target.classList.add('show');
+            }, index * 150);
+        }
+    });
+}, { threshold: 0.3 });
+
+cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
